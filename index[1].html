@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08070d"><meta name="description" content="VORAX — premium digital experiences, interactive 3D and creative development.">
+<title>VORAX — Beyond Limits</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>
+:root{--bg:#08070d;--fg:#f8f5fc;--muted:#aaa1b6;--violet:#a855f7;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}.wrap{width:min(1260px,90%);margin:auto}
+nav{position:fixed;z-index:20;inset:0 0 auto;padding:19px 0;background:linear-gradient(#08070df0,#08070d30);backdrop-filter:blur(15px);transition:.3s}nav.compact{padding:11px 0;background:#08070df2;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between}.logo{font-size:18px;font-weight:900;letter-spacing:2px}.logo b{color:var(--violet);font-size:27px;margin-right:8px}.links{display:flex;gap:34px;font-size:12px;color:#d8d0e1}.links a:hover{color:#c997ff}.contact-link{border:1px solid #a855f7;border-radius:30px;padding:10px 17px;font-size:12px}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 76% 48%,#48206488,transparent 45%),radial-gradient(ellipse at 14% 80%,#25113b66,transparent 38%),#08070d}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08070d 0%,#08070dd9 34%,#08070d0d 100%)}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;padding-top:70px}.kicker{font-size:10px;letter-spacing:2.3px;color:#d3a5ff;text-transform:uppercase}
+h1{font-size:clamp(50px,7vw,92px);line-height:.94;letter-spacing:-4px;margin:20px 0}.gradient{background:linear-gradient(90deg,#9745ff,#e8cfff);color:transparent;background-clip:text}
+.hero p{max-width:470px;color:#c8bfd2;font-size:14px;line-height:1.8}.actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}.btn{display:inline-block;padding:13px 20px;border-radius:30px;background:linear-gradient(110deg,#7427d9,#ad5bff);font-size:12px;font-weight:750;box-shadow:0 8px 35px #963bdf55}.ghost{display:inline-block;border:1px solid #a855f77a;border-radius:30px;padding:12px 18px;font-size:12px}
+.metrics{display:flex;gap:28px;margin-top:37px;color:#a9a0b4;font-size:10px}.metrics strong{display:block;color:#fff;font-size:22px;margin-bottom:3px}.hero-model{height:min(78vh,720px);min-height:440px;position:relative}.hero-model model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.scroll-note{position:absolute;bottom:23px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:2px;color:#c7bdd2;text-align:center;z-index:3}.mouse{width:17px;height:27px;border:1px solid #d9d1e3;border-radius:18px;margin:0 auto 8px;position:relative}.mouse:after{content:"";position:absolute;top:5px;left:6px;width:3px;height:5px;border-radius:4px;background:#d4a5ff;animation:wheel 1.2s infinite}@keyframes wheel{to{transform:translateY(9px);opacity:0}}
+.chapter-wrap{background:radial-gradient(ellipse at 70% 20%,#29133e55,transparent 50%),#09070f}.chapter{min-height:680px;display:grid;grid-template-columns:.78fr 1.22fr;gap:50px;align-items:center;padding:74px 0;border-top:1px solid var(--line)}.chapter:nth-child(even){grid-template-columns:1.22fr .78fr}.chapter:nth-child(even) .copy{order:2}
+.index{font-size:10px;letter-spacing:2px;color:#c99bff}.copy h2{font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-2.5px;margin:17px 0}.copy p{max-width:410px;color:var(--muted);font-size:13px;line-height:1.85}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}.tag{border:1px solid #a855f755;border-radius:30px;padding:7px 11px;font-size:9px;letter-spacing:.7px;color:#d8b9fa}
+.viewer-frame{height:540px;position:relative;overflow:hidden;border:1px solid #ffffff25;border-radius:21px;background:radial-gradient(ellipse at 50% 48%,#48236570,transparent 62%),linear-gradient(145deg,#17111f,#09070f);box-shadow:0 30px 90px #0009}.viewer-frame:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(125deg,#ffffff0b,transparent 42%,#a855f70b)}
+.viewer-frame model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#b76bff;--progress-bar-height:2px}.viewer-caption{position:absolute;z-index:2;bottom:18px;left:20px;pointer-events:none;font-size:9px;letter-spacing:1.3px;color:#c7bdd2;text-shadow:0 2px 10px #000}.viewer-caption strong{display:block;color:white;font-size:12px;letter-spacing:.4px;margin-bottom:4px}.drag-hint{position:absolute;right:18px;bottom:19px;z-index:2;font-size:9px;color:#c7bdd2;pointer-events:none}
+.services{padding:105px 0}.services h2{font-size:clamp(36px,5vw,60px);letter-spacing:-2px;line-height:1.02}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.card{border:1px solid var(--line);border-radius:16px;padding:25px;background:linear-gradient(145deg,#171020,#0d0a13)}.card small{color:#c99bff;letter-spacing:1.5px}.card h3{margin:20px 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.final-cta{text-align:center;padding:120px 0;background:radial-gradient(ellipse at center,#38174e66,transparent 65%)}.final-cta h2{font-size:clamp(43px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:20px 0}.final-cta p{color:var(--muted);margin-bottom:28px}
+footer{border-top:1px solid var(--line);padding:23px 0;color:#9f96ab;font-size:11px}.foot{display:flex;justify-content:space-between}.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:850px){.links{display:none}.hero-inner{grid-template-columns:1fr;padding-top:105px}.hero-model{height:440px;min-height:0}.hero h1{letter-spacing:-2px}.chapter,.chapter:nth-child(even){grid-template-columns:1fr;gap:25px;min-height:0;padding:58px 0}.chapter:nth-child(even) .copy{order:0}.viewer-frame{height:420px}.cards{grid-template-columns:1fr}.foot{flex-direction:column;gap:8px}}
+@media(max-width:480px){.viewer-frame{height:350px}.hero-model{height:350px}.metrics{gap:12px}.metrics strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.contact-form{max-width:780px;margin:38px auto 0;text-align:left;border:1px solid #ffffff25;border-radius:20px;padding:clamp(20px,4vw,34px);background:linear-gradient(145deg,#171020,#0d0a13);box-shadow:0 25px 80px #0006}
+.form-label{display:block;font-size:11px;letter-spacing:1px;color:#d7c9e7;margin:0 0 11px}
+.project-types{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.type-btn{border:1px solid #ffffff2b;background:#100c18;color:#d9d0e2;padding:11px 15px;border-radius:30px;font:inherit;font-size:11px;cursor:pointer;transition:.2s}
+.type-btn[aria-pressed="true"]{border-color:#bd75ff;background:#7629d933;color:#fff;box-shadow:0 0 20px #a855f733}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:17px}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid #ffffff25;border-radius:11px;background:#09070f;color:#fff;padding:14px 15px;font:inherit;font-size:13px;outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#a855f7;box-shadow:0 0 0 3px #a855f71c}
+.contact-form textarea{min-height:130px;resize:vertical;line-height:1.6}
+.form-submit{border:0;cursor:pointer;margin-top:18px}
+.form-hint{font-size:10px;line-height:1.6;color:#a99fb2;margin:13px 0 0}
+.direct-contacts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:12px;color:#e5d8f3}
+.direct-contacts a{border-bottom:1px solid #a855f7;padding-bottom:4px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.contact-form{padding:19px}}
+
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap nav"><a class="logo" href="#top"><b>V</b> VORAX</a><div class="links"><a href="#top">Home</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#contact">Contact</a></div><a class="contact-link" href="#contact">Let's Talk ↗</a></div></nav>
+<header class="hero" id="top"><div class="wrap hero-inner">
+<div class="reveal"><div class="kicker">✦ Premium digital portfolio</div><h1>Create. Inspire.<br><span class="gradient">Beyond Limits.</span></h1><p>Создаём цифровые впечатления, которые невозможно спутать с шаблоном. Настоящие 3D-модели, выразительный дизайн и кинематографичная анимация, реагирующая на прокрутку.</p><div class="actions"><a class="btn" href="#experience">Explore the experience ↗</a><a class="ghost" href="#services">Discover more</a></div><div class="metrics"><div><strong>3D</strong>Real models</div><div><strong>03</strong>Scroll scenes</div><div><strong>CC0</strong>Open assets</div></div></div>
+<div class="hero-model"><model-viewer src="https://cdn.mint.gg/owned-artifacts/3ee7fd451f2da25f49f9ae5f314668896d5815af288ca72a9a227fcd5cc17178" alt="Purple humanoid robot 3D model" camera-controls disable-zoom environment-image="neutral" exposure="1.15" shadow-intensity="1" camera-orbit="25deg 75deg 4.8m" interaction-prompt="none"></model-viewer></div>
+</div><div class="scroll-note"><div class="mouse"></div>SCROLL TO EXPLORE</div></header>
+<main class="chapter-wrap" id="experience"><div class="wrap">
+<section class="chapter"><div class="copy reveal"><div class="index">01 / INTERACTIVE DIGITAL</div><h2>Персонаж<br><span class="gradient">из будущего.</span></h2><p>Настоящий 3D-персонаж в глянцевой фиолетовой броне. Поворачивай модель мышью или пальцем, а при прокрутке камера плавно меняет угол и приближает героя.</p><div class="tags"><span class="tag">3D CHARACTER</span><span class="tag">INTERACTION</span><span class="tag">PRODUCT LAUNCH</span></div></div><div class="viewer-frame"><model-viewer class="scroll-model" data-start="22deg 75deg 5.8m" data-end="-28deg 72deg 2.35m" src="https://cdn.mint.gg/owned-artifacts/3ee7fd451f2da25f49f9ae5f314668896d5815af288ca72a9a227fcd5cc17178" alt="Purple humanoid robot 3D model" camera-controls disable-zoom environment-image="neutral" exposure="1.2" shadow-intensity="1.2" shadow-softness=".8" camera-orbit="22deg 75deg 5.8m" interaction-prompt="none"></model-viewer><div class="viewer-caption"><strong>PURPLE ROBOT / CHARACTER STUDY</strong>18,912 triangles · 3 textures · CC0</div><div class="drag-hint">DRAG TO ROTATE ↗</div></div></section>
+<section class="chapter"><div class="copy reveal"><div class="index">02 / FUTURE TECHNOLOGY</div><h2>Сила в<br><span class="gradient">каждой детали.</span></h2><p>Массивный чёрный робот с бронепанелями, механическими соединениями и светящимся визором. Настоящая 3D-геометрия и материалы; вращай модель, чтобы рассмотреть её со всех сторон.</p><div class="tags"><span class="tag">3D CHARACTER</span><span class="tag">PBR MATERIALS</span><span class="tag">INTERACTIVE</span></div></div><div class="viewer-frame"><model-viewer class="scroll-model" data-start="25deg 72deg 5.8m" data-end="-32deg 68deg 2.35m" src="https://cdn.mint.gg/owned-artifacts/331ff2fff0ba376e5b54c4d65ca37de257d3bb93db5e03c5da0d10e7ff9de9c0" alt="Black humanoid robot 3D model" camera-controls disable-zoom environment-image="neutral" exposure="1.15" shadow-intensity="1.2" shadow-softness=".8" camera-orbit="25deg 72deg 5.8m" interaction-prompt="none"></model-viewer><div class="viewer-caption"><strong>BLACK ROBOT / CHARACTER STUDY</strong>18,500 triangles · 3 textures · CC0</div><div class="drag-hint">DRAG TO ROTATE ↗</div></div></section>
+<section class="chapter"><div class="copy reveal"><div class="index">03 / PREMIUM PRODUCT</div><h2>Технологии<br><span class="gradient">в движении.</span></h2><p>Реалистичная модель игрового ноутбука с угловатым корпусом, глянцевым экраном и RGB-клавиатурой. При прокрутке объект меняет ракурс и масштаб, а посетитель может вращать его вручную.</p><div class="tags"><span class="tag">3D PRODUCT</span><span class="tag">PRODUCT DESIGN</span><span class="tag">SCROLL MOTION</span></div></div><div class="viewer-frame"><model-viewer class="scroll-model" data-start="25deg 68deg 6.4m" data-end="-25deg 75deg 2.8m" src="https://cdn.mint.gg/owned-artifacts/55862b4378b25995e62cabd4deade6f06f8b1511ccf814146abf5301d5f6d49f" alt="Gaming laptop 3D model" camera-controls disable-zoom environment-image="neutral" exposure="1.15" shadow-intensity="1.1" shadow-softness=".8" camera-orbit="25deg 68deg 6.4m" interaction-prompt="none"></model-viewer><div class="viewer-caption"><strong>GAMING LAPTOP / PRODUCT STUDY</strong>19,882 triangles · 3 textures · CC0</div><div class="drag-hint">DRAG TO ROTATE ↗</div></div></section>
+</div></main>
+<section class="services" id="services"><div class="wrap"><div class="kicker reveal">04 / WHAT WE CREATE</div><h2 class="reveal">Not just websites.<br><span class="gradient">Digital experiences.</span></h2><div class="cards"><article class="card reveal"><small>01 / DESIGN</small><h3>Visual identity</h3><p>Уникальный визуальный язык, арт-дирекшн и сильная подача бренда.</p></article><article class="card reveal"><small>02 / DEVELOPMENT</small><h3>Creative development</h3><p>Адаптивные быстрые сайты с интерактивными 3D-моделями.</p></article><article class="card reveal"><small>03 / EXPERIENCE</small><h3>Motion & 3D</h3><p>Кинематографичная анимация, которая помогает рассказывать историю продукта.</p></article></div></div></section>
+<section class="final-cta" id="contact"><div class="wrap reveal">
+<div class="kicker">LET'S CREATE SOMETHING</div>
+<h2>Have an idea?<br><span class="gradient">Let's make it real.</span></h2>
+<p>Выберите тип проекта, оставьте контакт и расскажите о своей задумке. Заявка откроется в Telegram уже с готовым текстом.</p>
+<form class="contact-form" id="projectForm">
+<label class="form-label">КАКОЙ САЙТ ВАМ НУЖЕН?</label>
+<div class="project-types" role="group" aria-label="Тип проекта">
+<button class="type-btn" type="button" aria-pressed="true" data-type="Сайт-визитка">Сайт-визитка</button>
+<button class="type-btn" type="button" aria-pressed="false" data-type="Интернет-магазин">Интернет-магазин</button>
+<button class="type-btn" type="button" aria-pressed="false" data-type="Портфолио">Портфолио</button>
+<button class="type-btn" type="button" aria-pressed="false" data-type="Лендинг">Лендинг</button>
+<button class="type-btn" type="button" aria-pressed="false" data-type="Корпоративный сайт">Корпоративный сайт</button>
+<button class="type-btn" type="button" aria-pressed="false" data-type="Другое / консультация">Другое</button>
+</div>
+<div class="form-grid">
+<div><label class="form-label" for="clientName">ВАШЕ ИМЯ (НЕОБЯЗАТЕЛЬНО)</label><input id="clientName" name="name" autocomplete="name" placeholder="Как к вам обращаться?"></div>
+<div><label class="form-label" for="clientContact">ТЕЛЕФОН ИЛИ EMAIL</label><input id="clientContact" name="contact" autocomplete="email" placeholder="+380... или email" required></div>
+</div>
+<label class="form-label" for="clientWish">ВАШИ ПОЖЕЛАНИЯ И ИДЕИ</label>
+<textarea id="clientWish" name="wish" placeholder="Опишите, каким вы видите сайт: стиль, цвета, функции, примеры, сроки или бюджет. Можно своими словами — даже если пока есть только идея." required></textarea>
+<button class="btn form-submit" type="submit">Отправить заявку в Telegram ↗</button>
+<p class="form-hint">Telegram откроется с подготовленным сообщением. Проверьте его и нажмите «Отправить» в Telegram. Сайт не отправляет и не хранит ваши данные автоматически.</p>
+</form>
+<div class="direct-contacts"><a href="https://t.me/FruTnT" target="_blank" rel="noopener noreferrer">Telegram: @FruTnT ↗</a><a href="tel:+380668392031">Телефон: +380 66 839 20 31</a></div>
+</div></section>
+<footer><div class="wrap foot"><span>© 2026 VORAX DIGITAL</span><span>3D assets: Mint CC0 · model-viewer</span></div></footer>
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('compact',scrollY>30),{passive:true});
+const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const models=[...document.querySelectorAll('.scroll-model')],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function updateModels(){const vh=innerHeight;for(const m of models){const r=m.getBoundingClientRect(),p=clamp((vh*.82-r.top)/(vh+r.height*.35),0,1),a=m.dataset.start.split(' '),b=m.dataset.end.split(' '),lerp=(x,y)=>x+(y-x)*p;m.cameraOrbit=`${lerp(parseFloat(a[0]),parseFloat(b[0]))}deg ${lerp(parseFloat(a[1]),parseFloat(b[1]))}deg ${lerp(parseFloat(a[2]),parseFloat(b[2]))}m`}}
+let queued=false;function onScroll(){if(!queued){queued=true;requestAnimationFrame(()=>{updateModels();queued=false})}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',updateModels);updateModels();
+
+const projectForm=document.getElementById('projectForm');
+if(projectForm){
+ let chosenType='Сайт-визитка';
+ document.querySelectorAll('.type-btn').forEach(button=>button.addEventListener('click',()=>{
+  chosenType=button.dataset.type;
+  document.querySelectorAll('.type-btn').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ }));
+ projectForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!projectForm.reportValidity()) return;
+  const name=document.getElementById('clientName').value.trim()||'Не указано';
+  const contact=document.getElementById('clientContact').value.trim();
+  const wish=document.getElementById('clientWish').value.trim();
+  const message=`Здравствуйте! Хочу обсудить создание сайта.\n\nТип сайта: ${chosenType}\nИмя: ${name}\nКонтакт: ${contact}\nПожелания: ${wish}`;
+  window.open('https://t.me/FruTnT?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+ });
+}
+</script>
+</body></html>
